@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: black;
+        }
+
+        h1, h2, h3{
+            color: wheat;
+            text-align: center;
+        }
+        
+    </style>
+</head>
+<body>
+    <h1>Welcome to the cat tester!</h1>
+    <h2>Click to go to the next picture.</h2>
+    <h3>This is to be used with <a href="https://github.com/RayGahler/CatDetector" target="_blank">my cat detector</a> or any other one</h3>
+    <img src="CatPictures/images.jpg">
+
+    <script>
+        alert("Cat testing time");
+        var catPictures = ["./CatPictures/images.jpg", "./CatPictures/Bingus.webp", "./CatPictures/Huh.jpeg", "./CatPictures/Meowl.jpeg",  "./CatPictures/Bowling.jpeg",  "./CatPictures/Silly1.jpg", "./CatPictures/Silly2.jpeg", "CatPictures/Floating.jpeg"];
+        var catPicIndex = 0;
+        var catImage = document.getElementsByTagName('img')[0];
+        var onClick = () => {
+            catPicIndex++;
+            if(catPicIndex >= catPictures.length){
+                var newBody = document.createElement("body");
+                var newText = document.createElement("h1");
+                newText.textContent = "Thank you for looking at these cats";
+                newText.style = {"text-align" : 'center'}
+                document.body = newBody;
+                newBody.appendChild(newText);
+                
+            }
+            catImage.src = catPictures[catPicIndex]
+        }
+
+        document.body.addEventListener("click", onClick);
+    </script>
+</body>
+</html>
